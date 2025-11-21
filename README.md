@@ -1,1 +1,1 @@
-# qbx_grafana_dashboard_examples
+A random collection of grafana dashboard examples usable for Qbox or otherwise
