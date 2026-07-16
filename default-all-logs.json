@@ -402,7 +402,7 @@
           },
           "direction": "backward",
           "editorMode": "code",
-          "expr": "{event=~\".+\"} |= `$search` | json | line_format \"{{(printf \\\"%s\\\" .message)}}\"",
+          "expr": "{event=~\".+\"} |= ${search:doublequote} | json | line_format \"{{(printf \\\"%s\\\" .message)}}\"",
           "queryType": "range",
           "refId": "A"
         }

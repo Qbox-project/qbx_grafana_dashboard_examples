@@ -155,7 +155,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n  p.citizenid,\r\n  CONCAT(\r\n    JSON_UNQUOTE(JSON_EXTRACT(p.charinfo, '$.firstname')),\r\n    ' ',\r\n    JSON_UNQUOTE(JSON_EXTRACT(p.charinfo, '$.lastname'))\r\n  ) as character_name,\r\n  CONCAT(\r\n    JSON_UNQUOTE(JSON_EXTRACT(p.job, '$.label')),\r\n    ' | ',\r\n    JSON_UNQUOTE(JSON_EXTRACT(p.job, '$.grade.name'))\r\n  ) as job\r\nFROM\r\n  `users` u\r\n  JOIN `players` p ON u.license2 = p.license\r\nWHERE\r\n  u.discord = 'discord:${discord_id}'\r\nORDER BY\r\n  p.last_updated DESC;",
+          "rawSql": "SELECT\r\n  p.citizenid,\r\n  CONCAT(\r\n    JSON_UNQUOTE(JSON_EXTRACT(p.charinfo, '$.firstname')),\r\n    ' ',\r\n    JSON_UNQUOTE(JSON_EXTRACT(p.charinfo, '$.lastname'))\r\n  ) as character_name,\r\n  CONCAT(\r\n    JSON_UNQUOTE(JSON_EXTRACT(p.job, '$.label')),\r\n    ' | ',\r\n    JSON_UNQUOTE(JSON_EXTRACT(p.job, '$.grade.name'))\r\n  ) as job\r\nFROM\r\n  `users` u\r\n  JOIN `players` p ON u.license2 = p.license\r\nWHERE\r\n  u.discord = CONCAT('discord:', ${discord_id:sqlstring})\r\nORDER BY\r\n  p.last_updated DESC;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -311,7 +311,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n  p.citizenid,\r\n  CONCAT(\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.charinfo, '$.firstname')), ''),\r\n    ' ',\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.charinfo, '$.lastname')), '')\r\n  ) AS char_name,\r\n  p.name as fivem_name,\r\n  CONCAT(\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.job, '$.label')), 'Unemployed'),\r\n    ' | (',\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.job, '$.grade.level')), '0'),\r\n    ') ',\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.job, '$.grade.name')), 'N/A')\r\n  ) AS job_info,\r\n  CONCAT(\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.gang, '$.label')), 'None'),\r\n    ' | (',\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.gang, '$.grade.level')), '0'),\r\n    ') ',\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.gang, '$.grade.name')), 'N/A')\r\n  ) AS gang_info,\r\n  CONCAT(\r\n    '$',\r\n    FORMAT(CAST(JSON_EXTRACT(p.money, '$.cash') AS UNSIGNED), 0),\r\n    ' | $',\r\n    FORMAT(CAST(JSON_EXTRACT(p.money, '$.bank') AS UNSIGNED), 0)\r\n  ) AS money_info\r\nFROM players p\r\nWHERE p.citizenid = '${citizenid}'\r\nLIMIT 1;",
+          "rawSql": "SELECT\r\n  p.citizenid,\r\n  CONCAT(\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.charinfo, '$.firstname')), ''),\r\n    ' ',\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.charinfo, '$.lastname')), '')\r\n  ) AS char_name,\r\n  p.name as fivem_name,\r\n  CONCAT(\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.job, '$.label')), 'Unemployed'),\r\n    ' | (',\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.job, '$.grade.level')), '0'),\r\n    ') ',\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.job, '$.grade.name')), 'N/A')\r\n  ) AS job_info,\r\n  CONCAT(\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.gang, '$.label')), 'None'),\r\n    ' | (',\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.gang, '$.grade.level')), '0'),\r\n    ') ',\r\n    COALESCE(JSON_UNQUOTE(JSON_EXTRACT(p.gang, '$.grade.name')), 'N/A')\r\n  ) AS gang_info,\r\n  CONCAT(\r\n    '$',\r\n    FORMAT(CAST(JSON_EXTRACT(p.money, '$.cash') AS UNSIGNED), 0),\r\n    ' | $',\r\n    FORMAT(CAST(JSON_EXTRACT(p.money, '$.bank') AS UNSIGNED), 0)\r\n  ) AS money_info\r\nFROM players p\r\nWHERE p.citizenid = ${citizenid:sqlstring}\r\nLIMIT 1;",
           "refId": "A",
           "sql": {
             "columns": [
@@ -395,7 +395,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT \r\n    CAST(JSON_EXTRACT(p.metadata, '$.health') AS UNSIGNED) as health\r\nFROM `players` p\r\nWHERE \r\n  '${citizenid}' != '' \r\n  AND p.citizenid LIKE CONCAT('%', '${citizenid}', '%')",
+          "rawSql": "SELECT \r\n    CAST(JSON_EXTRACT(p.metadata, '$.health') AS UNSIGNED) as health\r\nFROM `players` p\r\nWHERE \r\n  ${citizenid:sqlstring} != '' \r\n  AND p.citizenid LIKE CONCAT('%', ${citizenid:sqlstring}, '%')",
           "refId": "A",
           "sql": {
             "columns": [
@@ -479,7 +479,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT \r\n    CAST(JSON_EXTRACT(p.metadata, '$.armor') AS UNSIGNED) as armor\r\nFROM `players` p\r\nWHERE \r\n  '${citizenid}' != '' \r\n  AND p.citizenid LIKE CONCAT('%', '${citizenid}', '%')",
+          "rawSql": "SELECT \r\n    CAST(JSON_EXTRACT(p.metadata, '$.armor') AS UNSIGNED) as armor\r\nFROM `players` p\r\nWHERE \r\n  ${citizenid:sqlstring} != '' \r\n  AND p.citizenid LIKE CONCAT('%', ${citizenid:sqlstring}, '%')",
           "refId": "A",
           "sql": {
             "columns": [
@@ -576,7 +576,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT \r\n    CAST(JSON_EXTRACT(p.metadata, '$.isdead') AS UNSIGNED) as isdead\r\nFROM `players` p\r\nWHERE \r\n  '${citizenid}' != '' \r\n  AND p.citizenid LIKE CONCAT('%', '${citizenid}', '%')",
+          "rawSql": "SELECT \r\n    CAST(JSON_EXTRACT(p.metadata, '$.isdead') AS UNSIGNED) as isdead\r\nFROM `players` p\r\nWHERE \r\n  ${citizenid:sqlstring} != '' \r\n  AND p.citizenid LIKE CONCAT('%', ${citizenid:sqlstring}, '%')",
           "refId": "A",
           "sql": {
             "columns": [
@@ -696,7 +696,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n  jt.item_name,\r\n  jt.slot,\r\n  jt.count\r\nFROM players p\r\nJOIN JSON_TABLE(\r\n  p.inventory,\r\n  '$[*]' COLUMNS (\r\n    item_name VARCHAR(255) PATH '$.name',\r\n    slot INT PATH '$.slot',\r\n    count INT PATH '$.count'\r\n  )\r\n) AS jt\r\nWHERE p.citizenid = '${citizenid}'\r\nORDER BY jt.slot ASC",
+          "rawSql": "SELECT\r\n  jt.item_name,\r\n  jt.slot,\r\n  jt.count\r\nFROM players p\r\nJOIN JSON_TABLE(\r\n  p.inventory,\r\n  '$[*]' COLUMNS (\r\n    item_name VARCHAR(255) PATH '$.name',\r\n    slot INT PATH '$.slot',\r\n    count INT PATH '$.count'\r\n  )\r\n) AS jt\r\nWHERE p.citizenid = ${citizenid:sqlstring}\r\nORDER BY jt.slot ASC",
           "refId": "A",
           "sql": {
             "columns": [
@@ -846,7 +846,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\r\n  pv.vehicle,\r\n  pv.plate,\r\n  pv.garage,\r\n  pv.state\r\nFROM player_vehicles pv\r\nWHERE pv.citizenid = '${citizenid}'\r\nORDER BY pv.plate ASC",
+          "rawSql": "SELECT\r\n  pv.vehicle,\r\n  pv.plate,\r\n  pv.garage,\r\n  pv.state\r\nFROM player_vehicles pv\r\nWHERE pv.citizenid = ${citizenid:sqlstring}\r\nORDER BY pv.plate ASC",
           "refId": "A",
           "sql": {
             "columns": [
